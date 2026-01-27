@@ -1,0 +1,137 @@
+PESSOA(
+	PK[nif],
+	UNIQUE[n_cc],
+	UNIQUE[n_ss],
+	UNIQUE[n_sns],
+	primeiro_nome,
+	ultimo_nome,
+	email,
+	n_telefone,
+	nome_rua,
+	n_residencia,
+	andar,
+	FK((cod_3_digitos, cod_4_digitos) ref CODIGO_POSTAL),
+	FK((id_conc, id_freg) ref FREGUESIA)
+	)
+
+
+CONCELHO(
+	PK[AUTO_INCREMENT(id_concelho)],
+	nome_conc
+	)
+
+
+FREGUESIA(
+	PK[FK(id_conc ref CONCELHO), id_freg]
+	nome_freg
+	)
+
+	
+USER(
+	PK[AUTO_INCREMENT(id)],
+	UNIQUE[username],
+	nif,
+	password,
+	FK(nif ref PESSOA)
+	)
+
+
+USER_ROLES(
+	PK[FK(id ref USER),FK(id_role ref ROLES)]
+	)
+	
+
+ROLES(
+	PK(id_role),
+	UNIQUE [role]
+	)
+
+
+LOCALIDADE(
+	PK[AUTO_INCREMENT(id_loc)],
+	nome_loc
+	)
+	
+
+CÓDIGO_POSTAL(
+	PK[cod_3_digitos, cod_4_digitos],
+	FK(id_loc ref LOCALIDADE)
+	)
+	
+
+CLIENTE(
+	PK[FK(nif ref PESSOA)],
+	data_nascimento
+	)
+
+
+SEGURADORA(
+	PK[nipc],
+	sigla,
+	nome_seg
+	)
+	
+
+-- Relashionship "Emite_Seguro" --
+SEGURO(
+	PK[FK(nif ref CLIENTE),FK(nipc ref SEGURADORA)],
+	UNIQUE numero_apolice,
+	data_validade,
+	tipo_seguro
+	)
+
+
+PRESTADOR(
+	PK[FK(nif ref PESSOA)],
+	preço_hora,
+	titulo
+	)
+	
+
+CERTIFICADO(
+	PK[FK(nif ref PRESTADOR),(id_certificado)],
+	UNIQUE url_imagem,
+	designacao
+	)
+
+
+SERVICO(
+	PK[id_servico],
+	data_aquisicao,
+	IVA,
+	data_pagamento,
+	FK(nif_prestador ref PRESTADOR.nif),
+	FK(nif_cliente ref CLIENTE.nif),
+	FK(id_tipo_servico ref TIPO_SERVICO)
+	)
+
+
+TAREFAS(
+	PK[id_tarefa],
+	data_inicio,
+	data_fim,
+	preco_hora_aplicado,
+	designacao,
+	FK(id_servico ref SERVICO)
+	)
+
+
+TIPO_SERVICO(
+	PK[id_tipo_servico],
+	categoria,
+	designacao
+	)
+
+FATURA(
+	PK[id_fatura],
+	data_emissao,
+	nif_cliente_fatura,
+	FK(id_servico ref SERVICO)
+	)
+	
+LINHA_FATURA(
+	PK[FK(id_fatura ref FATURA), num_linha),
+	valor_total_liquido,
+	descricao_fatura,
+	FK(id_tarefa REF TAREFAS)
+	)

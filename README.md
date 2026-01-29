@@ -51,8 +51,6 @@ Experiência Inicial: Sendo o primeiro contacto com SQL, o foco esteve na compre
 
 Gestão via DBeaver: Algumas alterações pontuais na estrutura e correções de dados foram realizadas diretamente através da interface gráfica do DBeaver. Por este motivo, alguns comandos de manipulação intermédia não foram registados nos scripts de histórico, embora o estado final da base de dados esteja refletido no script 01_schema.sql.
 
-Queries Relevantes: Além das consultas obrigatórias, foram desenvolvidas queries adicionais para extrair métricas de negócio, como por exemplo: o volume de faturação por tipo de serviço ou o ranking de prestadores melhor classificados.
-
 ---
 
 ## 🚀 Como Executar
